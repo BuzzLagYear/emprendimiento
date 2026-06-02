@@ -1,12 +1,104 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Emprendimiento</title>
-    link rel="stylesheet" href="style.css">
+    <title>POLOS CORE - Estilo Sin Esfuerzo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Urbanist:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Emprendimiento</h1>
+
+    <header class="navbar">
+        <div class="logo">CORE.</div>
+        <nav class="nav-links">
+            <a href="#coleccion">Colección</a>
+            <a href="#manifiesto">Esencia</a>
+            <a href="#contacto" class="btn-nav">Pedir por WhatsApp</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1 class="reveal-text">EL POLO<br><span class="gradient-text">PERFECTO</span></h1>
+            <p class="hero-subtitle">Algodón premium, cortes de vanguardia y una caída insuperable. Diseñados para durar.</p>
+            <a href="#coleccion" class="btn-primary">Explorar Drop ↓</a>
+        </div>
+    </section>
+
+    <section id="manifiesto" class="manifesto">
+        <div class="manifesto-marquee">
+            <div class="marquee-content">
+                <span>CALIDAD ATEMPORAL • 100% ALGODÓN • CORTES HOOD • URBAN STYLE • </span>
+                <span>CALIDAD ATEMPORAL • 100% ALGODÓN • CORTES HOOD • URBAN STYLE • </span>
+            </div>
+        </div>
+        <div class="manifesto-text">
+            <h2>No es solo una prenda.<br>Es tu segunda piel.</h2>
+            <p>Nos obsesionamos con el gramaje exacto, las costuras reforzadas y una paleta de color que habla por sí sola. Sin logos ruidosos, solo pureza textil.</p>
+        </div>
+    </section>
+
+    <section id="coleccion" class="products-section">
+        <div class="section-title">
+            <span>DROP 01 // 2026</span>
+            <h2>DESTACADOS</h2>
+        </div>
+
+        <div class="products-grid">
+            <div class="product-card card-large">
+                <div class="product-img-wrapper">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=800');"></div>
+                    <div class="product-badge">Best Seller</div>
+                </div>
+                <div class="product-info">
+                    <h3>Polo Oversize Negro Core</h3>
+                    <p class="price">S/ 89.00</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img-wrapper">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?q=80&w=800');"></div>
+                </div>
+                <div class="product-info">
+                    <h3>Heavyweight Off-White</h3>
+                    <p class="price">S/ 89.00</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img-wrapper">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1562157873-818bc0726f68?q=80&w=800');"></div>
+                </div>
+                <div class="product-info">
+                    <h3>Acid Wash Vintage</h3>
+                    <p class="price">S/ 95.00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="cta-section">
+        <div class="cta-container">
+            <h2>¿Listo para subir de nivel?</h2>
+            <p>No usamos carritos aburridos. Haz clic abajo, dinos qué modelos y tallas quieres, y gestionamos tu envío de inmediato de forma personalizada.</p>
+            
+            <a href="https://wa.me/51959763423?text=Hola!%20Vi%20la%20página%20web%20y%20quiero%20información%20sobre%20los%20polos." target="_blank" class="btn-whatsapp">
+                <svg class="whatsapp-icon" viewBox="0 0 24 24">
+                    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397 0 11.93 0c3.165.001 6.14 1.233 8.377 3.473 2.237 2.24 3.466 5.214 3.466 8.385 0 6.582-5.338 11.93-11.87 11.93-2.01-.002-3.987-.51-5.746-1.477L0 24zm6.59-4.846c1.656.983 3.283 1.493 4.754 1.495 5.41 0 9.811-4.414 9.814-9.83.001-2.623-1.01-5.09-2.854-6.94C16.46 1.989 14.01 1.96 11.93 1.96c-5.415 0-9.819 4.415-9.822 9.83 0 1.77.493 3.5 1.426 5.01L2.553 21.37l4.094-1.216zm12.383-6.11c-.33-.165-1.951-.963-2.251-1.073-.3-.108-.518-.165-.736.165-.218.33-.844 1.073-1.035 1.292-.19.218-.382.246-.712.082-.33-.165-1.393-.513-2.653-1.637-.98-.874-1.64-1.953-1.832-2.282-.19-.33-.02-.507.144-.671.148-.148.33-.384.495-.577.165-.192.22-.33.33-.55.11-.218.055-.41-.027-.576-.082-.165-.736-1.774-1.008-2.433-.266-.64-.538-.553-.736-.563-.19-.01-.407-.01-.623-.01-.217 0-.57.082-.868.41-.297.33-1.135 1.109-1.135 2.703 0 1.594 1.16 3.134 1.32 3.354.16.218 2.283 3.486 5.53 4.89.77.334 1.373.534 1.84.683.775.245 1.48.21 2.038.127.622-.093 1.951-.797 2.224-1.566.273-.768.273-1.427.19-1.565-.083-.138-.297-.22-.627-.385z"/>
+                </svg>
+                Hacer Pedido Inmediato
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 CORE. Todos los derechos reservados. Diseñado para impactar.</p>
+    </footer>
+
 </body>
 </html>

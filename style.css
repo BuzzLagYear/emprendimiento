@@ -1,0 +1,519 @@
+/* ==========================================================================
+   CONFIGURACIÓN GENERAL Y VARIABLES
+   ========================================================================== */
+:root {
+    --bg-dark: #0a0a0a;
+    --bg-card: #141414;
+    --text-light: #f5f5f7;
+    --text-muted: #86868b;
+    --accent-gradient: linear-gradient(135deg, #ff0055, #7000ff);
+    --whatsapp-color: #25D366;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'Urbanist', sans-serif;
+    --transition-smooth: cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   HEADER / NAVBAR (Efecto Blur de cristal)
+   ========================================================================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    backdrop-filter: blur(15px);
+    background: rgba(10, 10, 10, 0.7);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.logo {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.nav-links a {
+    color: var(--text-light);
+    text-decoration: none;
+    margin-left: 30px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #ff0055;
+}
+
+.nav-links .btn-nav {
+    background: var(--text-light);
+    color: var(--bg-dark);
+    padding: 10px 20px;
+    border-radius: 50px;
+    transition: transform 0.3s var(--transition-smooth), background-color 0.3s;
+}
+
+.nav-links .btn-nav:hover {
+    background: #ff0055;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   SECCIÓN HERO (Efecto Revelado y Parallax)
+   ========================================================================== */
+.hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    overflow: hidden;
+}
+
+/* Fondo con efecto pseudo-parallax usando fixed */
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: linear-gradient(rgba(10,10,10,0.4), rgba(10,10,10,0.9)), 
+                      url('https://images.unsplash.com/photo-1554568218-0f1715e72254?q=80&w=1600');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    z-index: -1;
+    transform: scale(1.05);
+    animation: zoomOutBg 2s var(--transition-smooth) forwards;
+}
+
+.hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    z-index: 2;
+}
+
+/* Animación Impactante de Entrada de Texto */
+.hero-content h1 {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    line-height: 0.9;
+    font-weight: 800;
+    margin-bottom: 20px;
+    letter-spacing: -2px;
+}
+
+.reveal-text {
+    animation: fadeInUp 1.2s var(--transition-smooth) forwards;
+    opacity: 0;
+    transform: translateY(40px);
+}
+
+.gradient-text {
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto 40px auto;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeIn 1.5s ease 0.5s forwards;
+}
+
+.btn-primary {
+    display: inline-block;
+    padding: 18px 40px;
+    background: transparent;
+    color: var(--text-light);
+    border: 2px solid var(--text-light);
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: color 0.4s var(--transition-smooth);
+    opacity: 0;
+    animation: fadeIn 1.5s ease 0.8s forwards;
+}
+
+/* Efecto de llenado líquido al pasar el mouse por el botón */
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--text-light);
+    transform: translateY(102%);
+    transition: transform 0.4s var(--transition-smooth);
+    z-index: -1;
+}
+
+.btn-primary:hover {
+    color: var(--bg-dark);
+}
+
+.btn-primary:hover::before {
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   SECCIÓN MANIFIESTO (Marquesina Infinita CSS)
+   ========================================================================== */
+.manifesto {
+    padding: 100px 0;
+    background: #0f0f0f;
+    border-top: 1px solid rgba(255,255,255,0.03);
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+
+.manifesto-marquee {
+    overflow: hidden;
+    white-space: nowrap;
+    display: flex;
+    background: var(--accent-gradient);
+    padding: 15px 0;
+    transform: rotate(-1deg) scale(1.02);
+    margin-bottom: 80px;
+    box-shadow: 0 10px 30px rgba(255, 0, 85, 0.2);
+}
+
+.marquee-content {
+    display: inline-block;
+    animation: marquee 20s linear infinite;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: white;
+    letter-spacing: 2px;
+}
+
+.manifesto-text {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 5%;
+    text-align: center;
+}
+
+.manifesto-text h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.1;
+    margin-bottom: 30px;
+}
+
+.manifesto-text p {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* ==========================================================================
+   GALERÍA DE PRODUCTOS (Asimétrica e Interactiva)
+   ========================================================================== */
+.products-section {
+    padding: 120px 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.section-title {
+    margin-bottom: 60px;
+}
+
+.section-title span {
+    font-family: var(--font-display);
+    color: #ff0055;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+}
+
+.section-title h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 800;
+    margin-top: 10px;
+}
+
+/* Grid asimétrico inteligente */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+}
+
+.product-card {
+    background: var(--bg-card);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.5s var(--transition-smooth), box-shadow 0.5s ease;
+    border: 1px solid rgba(255,255,255,0.02);
+}
+
+/* La primera tarjeta toma dos filas para romper la simetría visual */
+.card-large {
+    grid-row: span 2;
+}
+
+.product-img-wrapper {
+    position: relative;
+    width: 100%;
+    /* Altura dinámica según el tamaño de tarjeta */
+    height: 500px;
+    overflow: hidden;
+}
+
+.card-large .product-img-wrapper {
+    height: 700px;
+}
+
+/* Efecto de Zoom y tintado responsivo */
+.product-img {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.7s var(--transition-smooth), filter 0.5s ease;
+    filter: grayscale(20%);
+}
+
+.product-badge {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: var(--bg-dark);
+    color: var(--text-light);
+    padding: 8px 16px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-radius: 30px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.product-info {
+    padding: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-card);
+}
+
+.product-info h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.price {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+/* Hover de las Tarjetas */
+.product-card:hover {
+    transform: translateY(-10px) scale(1.01);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+    border-color: rgba(255,255,255,0.08);
+}
+
+.product-card:hover .product-img {
+    transform: scale(1.08);
+    filter: grayscale(0%);
+}
+
+/* ==========================================================================
+   SECCIÓN DE CONTACTO WHATSAPP (Llamado a la Acción)
+   ========================================================================== */
+.cta-section {
+    padding: 150px 5%;
+    display: flex;
+    justify-content: center;
+    background: radial-gradient(circle at center, #141414 0%, var(--bg-dark) 100%);
+}
+
+.cta-container {
+    max-width: 700px;
+    text-align: center;
+    background: linear-gradient(rgba(20,20,20,0.6), rgba(20,20,20,0.6)), 
+                border-box;
+    padding: 60px 40px;
+    border-radius: 24px;
+    border: 2px solid transparent;
+    /* Efecto de borde degradado sofisticado */
+    background-image: linear-gradient(var(--bg-card), var(--bg-card)), var(--accent-gradient);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+}
+
+.cta-container h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    margin-bottom: 20px;
+}
+
+.cta-container p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 40px;
+}
+
+/* Botón de WhatsApp Magnético Visualmente */
+.btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: var(--whatsapp-color);
+    color: white;
+    text-decoration: none;
+    padding: 20px 40px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    box-shadow: 0 15px 30px rgba(37, 211, 102, 0.3);
+    transition: transform 0.3s var(--transition-smooth), box-shadow 0.3s ease;
+}
+
+.whatsapp-icon {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+}
+
+.btn-whatsapp:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 20px 40px rgba(37, 211, 102, 0.5);
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+footer {
+    text-align: center;
+    padding: 40px 5%;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   ANIMACIONES KEYFRAMES (CSS PURO)
+   ========================================================================== */
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes zoomOutBg {
+    from {
+        transform: scale(1.15);
+    }
+    to {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (Media Queries Actualizado)
+   ========================================================================== */
+@media (max-width: 900px) {
+    /* Cambiamos la navegación a columnas y la centramos */
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px 5%;
+    }
+
+    .logo {
+        text-align: center;
+        font-size: 1.8rem; /* Un poco más grande para que destaque al centro */
+    }
+
+    /* Activamos los enlaces en móviles, los centramos y les damos espacio */
+    .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        width: 100%;
+    }
+
+    .nav-links a {
+        margin-left: 0; /* Eliminamos el margen izquierdo del diseño de escritorio */
+        font-size: 0.9rem;
+    }
+
+    .nav-links .btn-nav {
+        padding: 8px 16px; /* Un botón ligeramente más compacto para pantallas pequeñas */
+    }
+
+    /* Ajustes para la cuadrícula de productos en móviles */
+    .products-grid {
+        grid-template-columns: 1fr; 
+    }
+    
+    .card-large {
+        grid-row: auto;
+    }
+    
+    .product-img-wrapper, .card-large .product-img-wrapper {
+        height: 400px; 
+    }
+
+    /* Ajuste opcional para que el contenido del Hero no choque con la navbar más alta */
+    .hero {
+        padding-top: 100px;
+    }
+}
